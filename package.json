@@ -1,0 +1,52 @@
+{
+  "name": "opencode-prompt-recall",
+  "version": "0.1.0",
+  "description": "Session-scoped prompt history for OpenCode: Up/Down recall and ctrl+r search in the TUI and Desktop.",
+  "license": "MIT",
+  "author": "tharant",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tharant/opencode-prompt-recall.git"
+  },
+  "homepage": "https://github.com/tharant/opencode-prompt-recall#readme",
+  "bugs": {
+    "url": "https://github.com/tharant/opencode-prompt-recall/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "prompt-history",
+    "prompt-search",
+    "tui",
+    "desktop"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx",
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "solid-js": "^1.9.0",
+    "typescript": "^7.0.2",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  }
+}
