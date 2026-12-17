@@ -99,10 +99,10 @@ works when focus is elsewhere. The TUI leaves `ctrl+r` alone on Home.
 
 ## Compatibility
 
-| Host | Tested |
+| Host | Status |
 | --- | --- |
-| OpenCode TUI | 2.2.7 |
-| OpenCode Desktop | 2.4.2 |
+| OpenCode TUI | 2.2.7 — live-verified |
+| OpenCode Desktop | 2.4.2 — target; bundle, typecheck, and build verified, live checklist pending |
 
 The package is built against `@opencode/plugin` 2.5.1. It reads the focused
 editor and the Desktop selection directly because the plugin APIs do not expose
