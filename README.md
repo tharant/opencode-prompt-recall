@@ -11,28 +11,65 @@ nothing to disk, and reads no data outside the local OpenCode server.
 This is not a prompt panel. It replaces the global Up/Down history for the
 session you are in, and it works in both the terminal UI and OpenCode Desktop.
 
-## Install
+## Install from source
+
+The package is not on npm yet. Install it from this repository:
 
 ```sh
-opencode plugin add opencode-prompt-recall
+curl -fsSL https://raw.githubusercontent.com/tharant/opencode-prompt-recall/main/install.sh | sh
 ```
 
-Or add the package to `plugins` in `~/.config/opencode/opencode.json`:
+It requires git, Node.js 20.19+ (24 recommended), and npm. The script:
+
+1. clones this repository to `${XDG_DATA_HOME:-~/.local/share}/opencode-prompt-recall`;
+2. runs `npm ci` and `npm run build`;
+3. backs up `~/.config/opencode/opencode.json` and adds the install directory to `plugins`;
+4. backs up `~/.config/opencode/cli.json` and moves `session.rename` to `ctrl+shift+r`, unless you already customized it;
+5. prints how to verify.
+
+It does not use sudo and does not restart OpenCode. Pin a branch or tag with
+`PROMPT_RECALL_REF=v0.1.0`, and override paths with `PROMPT_RECALL_DIR`,
+`PROMPT_RECALL_CONFIG_DIR`, or `PROMPT_RECALL_REPO`. Set
+`PROMPT_RECALL_DISABLE_KEYBIND=1` to leave your keybinds alone. Read
+[install.sh](install.sh) first if you prefer; it is a short POSIX script.
+
+Re-running it updates the checkout, rebuilds, and is idempotent on the config.
+
+### Manual install
+
+```sh
+git clone https://github.com/tharant/opencode-prompt-recall.git
+cd opencode-prompt-recall
+npm ci
+npm run build
+```
+
+Then add the absolute path of that checkout to `plugins` in
+`~/.config/opencode/opencode.json`:
 
 ```jsonc
 {
-  "plugins": ["opencode-prompt-recall"]
+  "plugins": [
+    "/absolute/path/to/opencode-prompt-recall"
+  ]
 }
 ```
 
 One entry loads every part: the server part, the TUI part, and the Desktop GUI
 part. No separate `cli.json` plugin entry is needed. If the plugin does not
-appear after a config change, restart OpenCode.
+appear after a config change, restart OpenCode. Do not load this checkout and
+an npm copy at the same time — both claim Up/Down and `ctrl+r`.
+
+### npm (planned)
+
+When the package is published: `opencode plugin add opencode-prompt-recall`, or
+`"plugins": ["opencode-prompt-recall"]`. Until then, use the source install
+above.
 
 ### TUI: free `ctrl+r`
 
 `ctrl+r` is also OpenCode's session rename. In the TUI the plugin claims
-`ctrl+r` while the prompt is focused, so move rename to another key in
+`ctrl+r` while the prompt is focused, so rename moves to another key in
 `~/.config/opencode/cli.json`:
 
 ```json
@@ -43,8 +80,17 @@ appear after a config change, restart OpenCode.
 }
 ```
 
-On Desktop the plugin claims `ctrl+r` only inside the composer; rename still
-works when focus is elsewhere. The TUI leaves `ctrl+r` alone on Home.
+The install script makes this change for you when `session.rename` is still
+the default; manual installs need to add it (or set
+`PROMPT_RECALL_DISABLE_KEYBIND=1` and keep the collision). On Desktop the
+plugin claims `ctrl+r` only inside the composer; rename still works when focus
+is elsewhere. The TUI leaves `ctrl+r` alone on Home.
+
+### Uninstall
+
+Remove the install directory from `plugins` in `opencode.json` (or restore the
+`.bak-*` file next to it), optionally restore `cli.json` from its backup, and
+delete the checkout at `${XDG_DATA_HOME:-~/.local/share}/opencode-prompt-recall`.
 
 ## Keys and behavior
 
@@ -134,7 +180,12 @@ src/
 ├── history.ts    extraction, paging, browse state
 └── picker.ts     picker rows and filtering
 test/             unit tests for the shared core and the Enter guard
+scripts/
+└── configure.mjs OpenCode config merger used by install.sh
 ```
+
+`install.sh` builds the checkout and calls `scripts/configure.mjs`; it is not
+included in the npm tarball.
 
 ## License
 

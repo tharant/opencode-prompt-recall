@@ -22,3 +22,4 @@ jobs:
       - run: npm run build
       - run: git diff --exit-code -- dist
       - run: npm pack --dry-run
+      - run: sh -n install.sh
