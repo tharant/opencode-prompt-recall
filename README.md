@@ -127,9 +127,9 @@ delete the checkout at `${XDG_DATA_HOME:-~/.local/share}/opencode-prompt-recall`
   sessions in the current project (concurrency 4, 500 prompts total). Archived
   and child sessions are excluded.
 - Only prompt text is restored; attachment and quote chips are not recreated.
-- On Desktop, `setText` places the caret at the end of a recalled prompt (a
-  valid history boundary). The TUI sets the caret to the start when recalling
-  older prompts.
+- On Desktop, the caret lands at a history boundary after a recall (the host's
+  `setText` placement), so further Up/Down keep browsing. The TUI sets the
+  caret to the start when recalling older prompts.
 - No data is persisted by the plugin. History is fetched fresh for each browse
   or search, so a prompt sent after an earlier Up or picker visit appears
   immediately.
@@ -147,8 +147,8 @@ delete the checkout at `${XDG_DATA_HOME:-~/.local/share}/opencode-prompt-recall`
 
 | Host | Status |
 | --- | --- |
-| OpenCode TUI | 2.2.7 — live-verified |
-| OpenCode Desktop | 2.4.2 — target; bundle, typecheck, and build verified, live checklist pending |
+| OpenCode TUI | 2.2.7 and 2.5.1 — live-verified |
+| OpenCode Desktop | 2.4.5 — live-verified (clean install; Up/Down, picker, search, scope toggle, no-send pick, native Shift+Up, rename outside the composer) |
 
 The package is built against `@opencode/plugin` 2.5.1. It reads the focused
 editor and the Desktop selection directly because the plugin APIs do not expose
